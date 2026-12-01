@@ -55,6 +55,9 @@ ffi.cdef("""
 lib = ffi.dlopen(os.path.join(os.path.dirname(__file__), "libaoc_utils.dylib"))
 
 def find_grid(grid: np.ndarray, pattern: np.ndarray):
+    grid = np.array(grid)
+    pattern = np.array(pattern)
+    print(grid.dtype)
     grid = np.ascontiguousarray(grid, dtype=np.int64)
     pattern = np.ascontiguousarray(pattern, dtype=np.int64)
 
@@ -74,8 +77,8 @@ def find_grid(grid: np.ndarray, pattern: np.ndarray):
     return None
 
 def find_all_grid(grid: np.ndarray, pattern: np.ndarray, max_matches=1000):
-    grid = np.ascontiguousarray(grid, dtype=np.int64)
-    pattern = np.ascontiguousarray(pattern, dtype=np.int64)
+    grid = np.ascontiguousarray(grid)
+    pattern = np.ascontiguousarray(pattern)
 
     out_buf = ffi.new(f"size_t[{max_matches * 2}]")
     n_matches = lib.find_all_grid(

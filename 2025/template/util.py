@@ -1,23 +1,39 @@
+import itertools
 import numpy as np
 import math
 import re
 
 alphabet = "abcdefghijklmnopqrstuvwxyz"
 
-def letter_grid_file(file, separator = ""):
+# All 3x3 neighbor directions including diagonals
+ds = itertools.product([-1, 0, 1], [-1, 0, 1])
+
+def letter_grid_file(file, separator: str = ""):
+    """
+    Load a text file into a 2D grid of characters.
+    """
     lines = file.read().splitlines()
     return letter_grid(lines, separator)
 
-def number_grid_file(file, separator = ""):
-    lines = file.read().splitlines()
+def number_grid_file(file, separator: str = ""):
+    """
+    Load a text file into a 2D numpy array of integers.
+    """
+    lines: list[str] = file.read().splitlines()
     return number_grid(lines, separator)
 
-def alphabet_scale_grid_file(file, separator=""):
+def alphabet_scale_grid_file(file, separator: str = ""):
+    """
+    Load a file into a 2D grid where each lowercase letter becomes its index in the alphabet (a=0, b=1, ...).
+    """
     global alphabet
     lines = file.read().splitlines()
     return alphabet_scale_grid(lines, separator)
 
-def letter_grid(lines, separator = ""):
+def letter_grid(lines: list[str], separator: str = ""):
+    """
+    Convert a list of strings into a 2D grid of characters.
+    """
     first_line = lines[0].replace(separator, "")
     grid = [['' for x in range(len(first_line))] for y in range(len(lines))]
     for y in range(len(lines)):
@@ -26,7 +42,10 @@ def letter_grid(lines, separator = ""):
             grid[y][x] = line[x]
     return grid
 
-def number_grid(lines, separator = ""):
+def number_grid(lines: list[str], separator: str = ""):
+    """
+    Convert a list of strings into a 2D array of integers.
+    """
     first_line = lines[0].replace(separator, "")
     grid = np.zeros((len(lines), len(first_line)))
     for y in range(len(lines)):
@@ -35,7 +54,10 @@ def number_grid(lines, separator = ""):
             grid[y][x] = int(line[x])
     return grid
 
-def alphabet_scale_grid(lines, separator = ""):
+def alphabet_scale_grid(lines: list[str], separator: str = ""):
+    """
+    Convert a text grid into numbers where each lowercase letter becomes its index in the alphabet (a=0, b=1, ...).
+    """
     grid = letter_grid(lines, separator)
     for y in range(len(grid)):
         for x in range(len(grid[y])):
@@ -43,7 +65,10 @@ def alphabet_scale_grid(lines, separator = ""):
                 grid[y][x] = alphabet.index(grid[y][x])
     return grid
 
-def find_grid(grid, arr):
+def find_grid(grid: list[list[str]], arr):
+    """
+    Find the first occurrence of a 2D pattern inside a larger 2D grid.
+    """
     H = len(grid)
     W = len(grid[0])
     shape = np.shape(arr)
@@ -64,7 +89,10 @@ def find_grid(grid, arr):
                 return (col, row)
     return None
 
-def find_all_grid(grid, arr):
+def find_all_grid(grid: list[list[str]], arr):
+    """
+    Find all occurrences of a pattern inside a 2D grid.
+    """
     H = len(grid)
     W = len(grid[0])
     shape = np.shape(arr)
@@ -87,7 +115,10 @@ def find_all_grid(grid, arr):
                 ret.append((col, row))
     return ret
 
-def parse_str_6(s, fg = "#", bg = " "):
+def parse_str_6(s: str, fg: str = "#", bg: str = " "):
+    """
+    Parse a 6-row ASCII art block into letters.
+    """
     letters = {
         " ## \n#  #\n####\n#  #\n#  #\n#  #\n": "A",
         "### \n#  #\n### \n#  #\n#  #\n### \n": "B",
@@ -127,7 +158,10 @@ def parse_str_6(s, fg = "#", bg = " "):
             ret += letters[st]
     return ret
 
-def format_time(time_ns):
+def format_time(time_ns: int):
+    """
+    Format a time into human-readable units.
+    """
     names = ["hr", "m", "s", "ms", "µs", "ns"]
     names.reverse()
     times = [
