@@ -10,14 +10,31 @@ import networkx as nx
 from util import format_time, number_grid
 
 # shared variables here
+def test_sub(sub_len, line):
+    sub = list(line[:sub_len])
+    for i, c in enumerate(line):
+        if sub[i % len(sub)] == "?":
+            sub[i % len(sub)] = c
+        if c != "?" and sub[i % len(sub)] != c:
+            return False
+    return True
 
 # part 1, takes in lines of file
 def p1(file, content, lines):
-    return 0
+    total = 0
+    for line in lines:
+        for i in range(1, len(line)+1):
+            if test_sub(i, line):
+                total += i
+                break
+    return total
 
 # part 2, takes in lines of file
 def p2(file, content, lines):
-    return 0
+    line = "".join(lines)
+    for i in range(1, len(line)+1):
+        if test_sub(i, line):
+            return i
 
 filename = "input.txt"
 
