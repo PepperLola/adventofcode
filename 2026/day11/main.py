@@ -13,15 +13,11 @@ from util import format_time, number_grid
 
 # part 1, takes in lines of file
 def p1(file, content, lines):
-    counter = Counter(filter(lambda x: len(x) > 0, lines))
-    most_common = counter.most_common(3)
-    return int(np.prod(list(map(lambda x: int(x[0]), most_common))))
+    return 0
 
 # part 2, takes in lines of file
 def p2(file, content, lines):
-    counter = Counter(filter(lambda x: len(x) > 0, lines))
-    least_common = counter.most_common()[-1:-4:-1]
-    return int(np.prod(list(map(lambda x: int(x[0]), least_common))))
+    return 0
 
 filename = "input.txt"
 

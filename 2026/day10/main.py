@@ -9,40 +9,15 @@ import numpy as np
 import networkx as nx
 from util import format_time, number_grid
 
-double = "roygbvroygbv"
-
 # shared variables here
-def dist(f, t):
-    i1 = double.find(f)
-    i2 = double.find(t, i1+1)
-    return i2-i1
 
 # part 1, takes in lines of file
 def p1(file, content, lines):
-    line = "r" + lines[0]
-    total = 0
-    for i in range(len(line)-1):
-        total += dist(line[i], line[i+1])
-    return total
+    return 0
 
 # part 2, takes in lines of file
 def p2(file, content, lines):
-    line = lines[0]
-    counter = Counter(line)
-
-    start = "r"
-    total = 0
-    while counter:
-        d, n = max((dist(start, ch), ch) for ch in counter)
-
-        if counter[n] == 1:
-            del counter[n]
-        else:
-            counter[n] -= 1
-
-        total += d
-        start = n
-    return total
+    return 0
 
 filename = "input.txt"
 
